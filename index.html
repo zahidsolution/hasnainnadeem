@@ -8,7 +8,7 @@
   <style>
     /* Reset */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body, html { height: 100%; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    body, html { height: 100%; font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
 
     /* Animated gradient background */
     body {
@@ -26,6 +26,24 @@
 
     /* Container */
     .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      background-color: rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+    nav .logo { font-weight: 700; font-size: 24px; color: #fff; }
+    nav ul { display: flex; gap: 25px; list-style: none; }
+    nav ul li { font-weight: 500; transition: 0.3s; }
+    nav ul li a { color: #fff; text-decoration: none; }
+    nav ul li:hover a { color: #1E90FF; }
 
     /* Hero Section */
     .hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; }
@@ -51,7 +69,7 @@
     .contact a:hover { background-color: #1ebe5d; }
 
     /* Footer */
-    footer { text-align: center; padding: 30px 0; color: rgba(255,255,255,0.7); font-size: 14px; }
+    footer { text-align: center; padding: 30px 0; color: rgba(255,255,255,0.7); font-size: 14px; background-color: rgba(0,0,0,0.2); backdrop-filter: blur(10px); }
 
     /* Animations */
     @keyframes fadeInUp {
@@ -66,20 +84,34 @@
       .hero p { font-size: 18px; }
       .service-cards { flex-direction: column; align-items: center; }
       .card { width: 90%; }
+      nav ul { flex-direction: column; gap: 15px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Navbar -->
+  <nav class="container">
+    <div class="logo">Muhammad Hasnain</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-choose">Why Choose Me</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
   <!-- Hero Section -->
-  <section class="hero container">
+  <section id="hero" class="hero container">
     <h1 class="fade-up">Helping Founders Build Results-Driven Websites</h1>
     <p class="fade-up" style="animation-delay:0.3s;">Web Development | E-commerce | Conversion Optimization | 20+ Clients Served</p>
     <a class="cta fade-up" style="animation-delay:0.6s;" href="#contact">Let’s Connect</a>
   </section>
 
   <!-- Services Section -->
-  <section class="services container">
+  <section id="services" class="services container">
     <h2 class="fade-up">My Services</h2>
     <div class="service-cards">
       <div class="card fade-up" style="animation-delay:0.2s;">
@@ -98,7 +130,7 @@
   </section>
 
   <!-- Why Choose Me Section -->
-  <section class="services container">
+  <section id="why-choose" class="services container">
     <h2 class="fade-up">Why Choose Me</h2>
     <div class="service-cards">
       <div class="card fade-up" style="animation-delay:0.2s;">
@@ -117,7 +149,7 @@
   </section>
 
   <!-- Process Section -->
-  <section class="services container">
+  <section id="process" class="services container">
     <h2 class="fade-up">My Process</h2>
     <div class="service-cards">
       <div class="card fade-up" style="animation-delay:0.2s;">
@@ -136,7 +168,7 @@
   </section>
 
   <!-- Testimonials Section -->
-  <section class="services container">
+  <section id="testimonials" class="services container">
     <h2 class="fade-up">What Clients Say</h2>
     <div class="service-cards">
       <div class="card fade-up" style="animation-delay:0.2s;">
@@ -167,7 +199,7 @@
   </footer>
 
   <script>
-    // Trigger fade-up animation on scroll
+    // Scroll-trigger fade-up animations
     const faders = document.querySelectorAll('.fade-up');
     const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
     const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll){
@@ -178,8 +210,7 @@
         appearOnScroll.unobserve(entry.target);
       });
     }, appearOptions);
-
-    faders.forEach(fader => { appearOnScroll.observe(fader); });
+    faders.forEach(fader => appearOnScroll.observe(fader));
   </script>
 
 </body>
