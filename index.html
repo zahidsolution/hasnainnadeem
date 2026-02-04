@@ -41,9 +41,23 @@
     }
     nav .logo { font-weight: 700; font-size: 24px; color: #fff; }
     nav ul { display: flex; gap: 25px; list-style: none; }
-    nav ul li { font-weight: 500; transition: 0.3s; }
-    nav ul li a { color: #fff; text-decoration: none; }
+    nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: 0.3s; }
     nav ul li:hover a { color: #1E90FF; }
+
+    /* Hamburger menu for mobile */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
 
     /* Hero Section */
     .hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 100vh; }
@@ -78,13 +92,25 @@
     }
     .fade-up { opacity: 0; animation: fadeInUp 1s forwards; }
 
-    /* Responsive */
+    /* Mobile Styles */
     @media(max-width:768px){
       .hero h1 { font-size: 36px; }
       .hero p { font-size: 18px; }
       .service-cards { flex-direction: column; align-items: center; }
       .card { width: 90%; }
-      nav ul { flex-direction: column; gap: 15px; }
+      nav ul { 
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0,0,0,0.8);
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        padding: 20px;
+        border-radius: 10px;
+      }
+      nav ul.show { display: flex; }
+      .hamburger { display: flex; }
     }
   </style>
 </head>
@@ -93,7 +119,12 @@
   <!-- Navbar -->
   <nav class="container">
     <div class="logo">Muhammad Hasnain</div>
-    <ul>
+    <div class="hamburger" id="hamburger">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <ul id="nav-links">
       <li><a href="#hero">Home</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#why-choose">Why Choose Me</a></li>
@@ -199,6 +230,11 @@
   </footer>
 
   <script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => { navLinks.classList.toggle('show'); });
+
     // Scroll-trigger fade-up animations
     const faders = document.querySelectorAll('.fade-up');
     const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
